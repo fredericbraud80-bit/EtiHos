@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111210">
+  <meta name="theme-color" content="#f5fafc">
   <meta name="description" content="EtiHos — création de sites web et d'applications web sur mesure.">
   <title>EtiHos — Sites web & applications</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,15 +18,15 @@
   </script>
   <style>
     :root {
-      color-scheme: dark;
-      --bg: #111210;
-      --surface: #1b1c19;
-      --surface-raised: #242520;
-      --text: #f5f5f0;
-      --muted: #9a9b91;
-      --accent: #ffa264;
-      --accent-rgb: 255, 162, 100;
-      --line: rgba(255, 255, 255, .09);
+      color-scheme: light;
+      --bg: #f5fafc;
+      --surface: #ffffff;
+      --surface-raised: #edf4f7;
+      --text: #172f40;
+      --muted: #526877;
+      --accent: #bd682d;
+      --accent-rgb: 189, 104, 45;
+      --line: rgba(24, 56, 74, .14);
       font-family: "DM Sans", sans-serif;
       font-synthesis: none;
       text-rendering: optimizeLegibility;
@@ -40,7 +40,7 @@
       min-height: 100svh;
       margin: 0;
       overflow: hidden;
-      background: #1f1f1f;
+      background: var(--bg);
       color: var(--text);
     }
 
@@ -54,7 +54,7 @@
       width: 100vw;
       height: 100vh;
       height: 100svh;
-      opacity: .68;
+      opacity: .7;
       pointer-events: none;
     }
 
@@ -71,18 +71,18 @@
     }
 
     .page[data-section="sites"] {
-      --accent: #c3f56a;
-      --accent-rgb: 195, 245, 106;
+      --accent: #477d43;
+      --accent-rgb: 71, 125, 67;
     }
 
     .page[data-section="apps"] {
-      --accent: #c6a2ff;
-      --accent-rgb: 198, 162, 255;
+      --accent: #824777;
+      --accent-rgb: 130, 71, 119;
     }
 
     .page[data-section="contact"] {
-      --accent: #7fcaff;
-      --accent-rgb: 127, 202, 255;
+      --accent: #b74639;
+      --accent-rgb: 183, 70, 57;
     }
 
     .topbar {
@@ -115,7 +115,7 @@
       height: 32px;
       place-items: center;
       border-radius: 11px;
-      background: rgba(255, 255, 255, .08);
+      background: rgba(24, 56, 74, .08);
     }
 
     .brand-mark::before {
@@ -132,7 +132,7 @@
       display: inline-flex;
       align-items: center;
       gap: 9px;
-      color: #c3c4bb;
+      color: var(--muted);
       font-size: 12px;
       letter-spacing: .01em;
       text-decoration: none;
@@ -212,7 +212,7 @@
       font-weight: 600;
       letter-spacing: -.075em;
       line-height: .99;
-      text-shadow: 0 3px 24px rgba(0, 0, 0, .72);
+      text-shadow: 0 3px 24px rgba(29, 56, 70, .12);
       animation: fade-up .8s .2s both;
     }
 
@@ -265,15 +265,15 @@
       gap: 7px;
       margin: 0 auto;
       padding: 6px;
-      border: 1px solid rgba(236, 244, 250, .17);
+      border: 1px solid rgba(30, 65, 82, .16);
       border-radius: 999px;
       background:
-        linear-gradient(145deg, rgba(255, 255, 255, .105), rgba(255, 255, 255, .025) 46%, rgba(255, 255, 255, .055)),
-        rgba(19, 21, 22, .58);
+        linear-gradient(145deg, rgba(255, 255, 255, .94), rgba(255, 255, 255, .72) 46%, rgba(255, 255, 255, .88)),
+        rgba(242, 248, 251, .92);
       box-shadow:
-        0 18px 48px rgba(0, 0, 0, .24),
-        inset 0 1px 0 rgba(255, 255, 255, .22),
-        inset 0 -1px 0 rgba(255, 255, 255, .045);
+        0 18px 48px rgba(28, 57, 72, .12),
+        inset 0 1px 0 rgba(255, 255, 255, .9),
+        inset 0 -1px 0 rgba(28, 57, 72, .06);
       text-align: center;
       -webkit-backdrop-filter: blur(24px) saturate(165%);
       backdrop-filter: blur(24px) saturate(165%);
@@ -291,7 +291,7 @@
       border: 1px solid transparent;
       border-radius: 999px;
       background: transparent;
-      color: #b6b7ae;
+      color: #526877;
       cursor: pointer;
       font-size: 16px;
       font-weight: 600;
@@ -310,8 +310,8 @@
     }
 
     .category-button:hover {
-      border-color: rgba(255, 255, 255, .09);
-      background: rgba(255, 255, 255, .045);
+      border-color: rgba(24, 56, 74, .12);
+      background: rgba(255, 255, 255, .68);
       color: var(--text);
     }
 
@@ -319,16 +319,16 @@
     .category-button:active { transform: scale(.98); }
 
     .category-button[aria-pressed="true"] {
-      border-color: rgba(244, 250, 255, .27);
+      border-color: rgba(30, 65, 82, .18);
       background:
-        linear-gradient(140deg, rgba(255, 255, 255, .22), rgba(var(--accent-rgb), .105) 42%, rgba(255, 255, 255, .045)),
-        rgba(var(--accent-rgb), .055);
-      color: #f7f8f2;
+        linear-gradient(140deg, rgba(255, 255, 255, .94), rgba(var(--accent-rgb), .14) 42%, rgba(255, 255, 255, .62)),
+        rgba(var(--accent-rgb), .09);
+      color: #173445;
       box-shadow:
-        0 8px 24px rgba(0, 0, 0, .24),
-        0 0 22px rgba(var(--accent-rgb), .1),
-        inset 0 1px 0 rgba(255, 255, 255, .38),
-        inset 0 -1px 0 rgba(255, 255, 255, .08);
+        0 8px 24px rgba(28, 57, 72, .12),
+        0 0 22px rgba(var(--accent-rgb), .12),
+        inset 0 1px 0 rgba(255, 255, 255, .95),
+        inset 0 -1px 0 rgba(28, 57, 72, .07);
       -webkit-backdrop-filter: blur(20px) saturate(175%);
       backdrop-filter: blur(20px) saturate(175%);
     }
@@ -395,14 +395,14 @@
       font-weight: 600;
       letter-spacing: -.07em;
       line-height: .98;
-      text-shadow: 0 3px 24px rgba(0, 0, 0, .72);
+      text-shadow: 0 3px 24px rgba(29, 56, 70, .12);
     }
 
     .slide-heading h2 span { color: var(--accent); transition: color .35s ease; }
 
     .slide-heading p:last-child {
       margin: 12px auto 0;
-      color: #cbccc3;
+      color: #526877;
       font-size: 14px;
       line-height: 1.55;
     }
@@ -426,15 +426,15 @@
       isolation: isolate;
       width: min(100%, 310px);
       overflow: hidden;
-      border: 1px solid rgba(234, 244, 250, .17);
+      border: 1px solid rgba(30, 65, 82, .16);
       border-radius: 16px;
       background:
-        linear-gradient(145deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .025) 42%, rgba(255, 255, 255, .065)),
-        rgba(22, 24, 25, .48);
+        linear-gradient(145deg, rgba(255, 255, 255, .96), rgba(255, 255, 255, .72) 42%, rgba(255, 255, 255, .88)),
+        rgba(255, 255, 255, .88);
       box-shadow:
-        0 22px 54px rgba(0, 0, 0, .32),
-        inset 0 1px 0 rgba(255, 255, 255, .23),
-        inset 0 -1px 0 rgba(255, 255, 255, .06);
+        0 22px 54px rgba(28, 57, 72, .14),
+        inset 0 1px 0 rgba(255, 255, 255, .96),
+        inset 0 -1px 0 rgba(28, 57, 72, .07);
       text-align: left;
       transform: translate3d(var(--enter-x, 0), 42px, 0) rotateX(-13deg) rotateY(var(--enter-rotate, 0deg)) scale(.92);
       opacity: 0;
@@ -458,11 +458,11 @@
     }
 
     .project-card:hover {
-      border-color: rgba(238, 248, 255, .3);
+      border-color: rgba(30, 65, 82, .28);
       box-shadow:
-        0 28px 62px rgba(0, 0, 0, .38),
-        inset 0 1px 0 rgba(255, 255, 255, .32),
-        inset 0 -1px 0 rgba(255, 255, 255, .08);
+        0 28px 62px rgba(28, 57, 72, .18),
+        inset 0 1px 0 rgba(255, 255, 255, .98),
+        inset 0 -1px 0 rgba(28, 57, 72, .09);
       translate: 0 -4px;
     }
 
@@ -481,7 +481,7 @@
       height: 148px;
       overflow: hidden;
       place-items: center;
-      background: #22241e;
+      background: #e6eef1;
       isolation: isolate;
     }
 
@@ -489,7 +489,7 @@
       position: absolute;
       z-index: -1;
       inset: 0;
-      background: radial-gradient(ellipse at 50% 110%, var(--glow, rgba(195,245,106,.22)), transparent 65%);
+      background: radial-gradient(ellipse at 50% 110%, var(--glow, rgba(8,116,139,.16)), transparent 65%);
       content: "";
     }
 
@@ -590,7 +590,7 @@
       width: 76px;
       height: 126px;
       overflow: hidden;
-      border: 3px solid #33352f;
+      border: 3px solid #375363;
       border-radius: 13px;
       background: var(--screen-bg, #f8f0e4);
       box-shadow: 0 12px 25px rgba(0, 0, 0, .35);
@@ -659,10 +659,10 @@
       justify-content: space-between;
       gap: 12px;
       padding: 13px 15px;
-      border-top: 1px solid rgba(255, 255, 255, .11);
+      border-top: 1px solid rgba(30, 65, 82, .12);
       background:
-        linear-gradient(135deg, rgba(255, 255, 255, .085), rgba(255, 255, 255, .018) 65%),
-        rgba(20, 22, 23, .42);
+        linear-gradient(135deg, rgba(255, 255, 255, .96), rgba(242, 248, 251, .84) 65%),
+        rgba(255, 255, 255, .92);
       -webkit-backdrop-filter: blur(20px) saturate(160%);
       backdrop-filter: blur(20px) saturate(160%);
     }
@@ -694,12 +694,12 @@
       height: 34px;
       flex: 0 0 auto;
       place-items: center;
-      border: 1px solid rgba(239, 247, 252, .2);
+      border: 1px solid rgba(30, 65, 82, .16);
       border-radius: 50%;
-      background: linear-gradient(145deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .025));
-      color: #e7e9e2;
+      background: linear-gradient(145deg, rgba(255, 255, 255, .96), rgba(237, 244, 247, .8));
+      color: #315366;
       text-decoration: none;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 5px 16px rgba(0, 0, 0, .18);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 5px 16px rgba(28, 57, 72, .12);
       -webkit-backdrop-filter: blur(14px);
       backdrop-filter: blur(14px);
       transition: background .2s, border-color .2s, color .2s, transform .2s, box-shadow .2s;
@@ -726,16 +726,16 @@
       gap: 24px;
       padding: 28px;
       overflow: hidden;
-      border: 1px solid rgba(239, 247, 252, .2);
+      border: 1px solid rgba(30, 65, 82, .16);
       border-radius: 18px;
       background:
-        linear-gradient(135deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .025) 48%, rgba(var(--accent-rgb), .075)),
-        rgba(20, 22, 23, .48);
+        linear-gradient(135deg, rgba(255, 255, 255, .96), rgba(255, 255, 255, .72) 48%, rgba(var(--accent-rgb), .08)),
+        rgba(255, 255, 255, .9);
       text-align: left;
       box-shadow:
-        0 22px 54px rgba(0, 0, 0, .3),
-        inset 0 1px 0 rgba(255, 255, 255, .3),
-        inset 0 -1px 0 rgba(255, 255, 255, .07);
+        0 22px 54px rgba(28, 57, 72, .14),
+        inset 0 1px 0 rgba(255, 255, 255, .96),
+        inset 0 -1px 0 rgba(28, 57, 72, .07);
       -webkit-backdrop-filter: blur(26px) saturate(170%);
       backdrop-filter: blur(26px) saturate(170%);
       animation: rise-in .55s cubic-bezier(.2, .75, .25, 1) forwards;
@@ -746,8 +746,8 @@
       z-index: -1;
       inset: 0;
       background:
-        radial-gradient(ellipse at 12% 0%, rgba(255, 255, 255, .2), transparent 40%),
-        linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, .045) 58%, transparent 78%);
+        radial-gradient(ellipse at 12% 0%, rgba(255, 255, 255, .72), transparent 40%),
+        linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, .24) 58%, transparent 78%);
       content: "";
       pointer-events: none;
     }
@@ -771,14 +771,14 @@
       align-items: center;
       gap: 9px;
       padding: 0 16px;
-      border: 1px solid rgba(239, 247, 252, .3);
+      border: 1px solid rgba(30, 65, 82, .2);
       border-radius: 30px;
-      background: linear-gradient(135deg, rgba(255, 255, 255, .2), rgba(var(--accent-rgb), .12) 48%, rgba(255, 255, 255, .045));
-      color: #f5f7ed;
+      background: linear-gradient(135deg, rgba(255, 255, 255, .96), rgba(var(--accent-rgb), .16) 48%, rgba(255, 255, 255, .72));
+      color: #173445;
       font-size: 12px;
       font-weight: 700;
       text-decoration: none;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .34), 0 8px 22px rgba(0, 0, 0, .22);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .96), 0 8px 22px rgba(28, 57, 72, .14);
       -webkit-backdrop-filter: blur(18px) saturate(165%);
       backdrop-filter: blur(18px) saturate(165%);
       transition: transform .2s, border-color .2s, box-shadow .2s, background .2s;
@@ -787,8 +787,8 @@
     .contact-link:hover {
       transform: translateY(-2px);
       border-color: rgba(var(--accent-rgb), .5);
-      background: linear-gradient(135deg, rgba(255, 255, 255, .26), rgba(var(--accent-rgb), .2) 48%, rgba(255, 255, 255, .07));
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 10px 28px rgba(var(--accent-rgb), .12);
+      background: linear-gradient(135deg, rgba(255, 255, 255, .98), rgba(var(--accent-rgb), .24) 48%, rgba(255, 255, 255, .8));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .98), 0 10px 28px rgba(var(--accent-rgb), .14);
     }
 
     .contact-link svg { width: 15px; height: 15px; color: var(--accent); }
@@ -802,19 +802,19 @@
       align-items: center;
       justify-content: space-between;
       margin: 0 auto;
-      border-top: 1px solid rgba(255, 255, 255, .06);
-      color: #74756d;
+      border-top: 1px solid rgba(24, 56, 74, .12);
+      color: var(--muted);
       font-size: 13px;
     }
 
-    .footer-note { color: #a0a197; }
+    .footer-note { color: var(--muted); }
     .footer-note span { color: var(--accent); }
 
     .legal-trigger {
       padding: 0;
       border: 0;
       background: transparent;
-      color: #a0a197;
+      color: var(--muted);
       cursor: pointer;
       font: inherit;
       transition: color .25s ease;
@@ -830,19 +830,19 @@
       margin: auto;
       padding: 0;
       overflow: hidden;
-      border: 1px solid rgba(236, 244, 250, .2);
+      border: 1px solid rgba(30, 65, 82, .18);
       border-radius: 20px;
       background:
-        linear-gradient(145deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .035) 48%, rgba(var(--accent-rgb), .08)),
-        rgba(19, 21, 22, .82);
+        linear-gradient(145deg, rgba(255, 255, 255, .98), rgba(248, 251, 253, .92) 48%, rgba(var(--accent-rgb), .1)),
+        rgba(255, 255, 255, .96);
       color: var(--text);
-      box-shadow: 0 28px 80px rgba(0, 0, 0, .48), inset 0 1px 0 rgba(255, 255, 255, .2);
+      box-shadow: 0 28px 80px rgba(28, 57, 72, .2), inset 0 1px 0 rgba(255, 255, 255, .96);
       -webkit-backdrop-filter: blur(28px) saturate(170%);
       backdrop-filter: blur(28px) saturate(170%);
     }
 
     .legal-dialog[open] { animation: legal-dialog-in .25s ease both; }
-    .legal-dialog::backdrop { background: rgba(5, 6, 5, .68); backdrop-filter: blur(8px); }
+    .legal-dialog::backdrop { background: rgba(24, 47, 64, .25); backdrop-filter: blur(8px); }
 
     @keyframes legal-dialog-in {
       from { transform: translateY(12px) scale(.98); opacity: 0; }
@@ -878,9 +878,9 @@
       height: 36px;
       flex: 0 0 auto;
       place-items: center;
-      border: 1px solid rgba(255, 255, 255, .18);
+      border: 1px solid rgba(30, 65, 82, .16);
       border-radius: 50%;
-      background: rgba(255, 255, 255, .08);
+      background: rgba(237, 244, 247, .92);
       color: var(--text);
       cursor: pointer;
       font-size: 20px;
@@ -906,7 +906,7 @@
 
     .legal-sections p {
       margin: 0;
-      color: #d3d4cd;
+      color: #435b69;
       font-size: 13px;
       line-height: 1.65;
       overflow-wrap: anywhere;
@@ -1281,7 +1281,7 @@
       heroCopy.setAttribute("aria-hidden", String(Boolean(category)));
       window.portfolioRotationSteps += rotationStep;
       window.dispatchEvent(new CustomEvent("portfolio:sectionchange", {
-        detail: { rotationSteps: window.portfolioRotationSteps }
+        detail: { rotationSteps: window.portfolioRotationSteps, category }
       }));
       updatePressedButtons();
       isAnimating = true;
@@ -1356,48 +1356,119 @@
 
     if (renderer) {
       const scene = new THREE.Scene();
-      scene.background = new THREE.Color(0x1f1f1f);
-      scene.fog = new THREE.Fog(0x1f1f1f, 8, 22);
+      const sectionColors = {
+        hero: { background: 0xffe2c5 },
+        sites: { background: 0xd7f0d0 },
+        apps: { background: 0xead8f3 },
+        contact: { background: 0xffc6bb }
+      };
+      const backgroundColor = new THREE.Color(sectionColors.hero.background);
+      const targetBackgroundColor = backgroundColor.clone();
+      scene.background = backgroundColor;
+      scene.fog = new THREE.Fog(backgroundColor.clone(), 8, 22);
 
       const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 100);
       camera.position.set(0, 2.2, 8.5);
       camera.lookAt(0, 1.8, 0);
+
+      const heroCopyBounds = document.querySelector(".hero-copy").getBoundingClientRect();
+      const heroTitle = document.querySelector(".hero-copy h1");
+      const titleTextRange = document.createRange();
+      titleTextRange.selectNodeContents(heroTitle.firstChild);
+      const firstLineBounds = titleTextRange.getBoundingClientRect();
+      const titleWordBounds = heroTitle.querySelector(".title-word").getBoundingClientRect();
+      const titleBounds = {
+        left: Math.min(firstLineBounds.left, titleWordBounds.left),
+        right: Math.max(firstLineBounds.right, titleWordBounds.right),
+        top: Math.min(firstLineBounds.top, titleWordBounds.top),
+        bottom: Math.max(firstLineBounds.bottom, titleWordBounds.bottom)
+      };
+      const cloudPaddingX = Math.min(55, window.innerWidth * 0.08);
+      const cloudPaddingY = Math.min(95, window.innerHeight * 0.11);
+      const cloudBounds = {
+        left: Math.max(12, heroCopyBounds.left - cloudPaddingX),
+        right: Math.min(window.innerWidth - 12, heroCopyBounds.right + cloudPaddingX),
+        top: Math.max(160, heroCopyBounds.top - cloudPaddingY),
+        bottom: Math.min(window.innerHeight - 96, heroCopyBounds.bottom + cloudPaddingY)
+      };
+      const titleExclusion = {
+        left: titleBounds.left - 22,
+        right: titleBounds.right + 22,
+        top: titleBounds.top - 38,
+        bottom: titleBounds.bottom + 38
+      };
+      const cubePlacementRaycaster = new THREE.Raycaster();
+      const cubePlacementPointer = new THREE.Vector2();
+      const cubePlacementNormal = new THREE.Vector3();
+      const cubePlacementPlane = new THREE.Plane();
+      camera.getWorldDirection(cubePlacementNormal);
+      cubePlacementPlane.setFromNormalAndCoplanarPoint(cubePlacementNormal, new THREE.Vector3(0, 1.8, 0));
 
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(window.innerWidth, window.innerHeight);
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
-      const sculptureMaterial = new THREE.MeshStandardMaterial({
-        color: 0xb8b8b8,
-        roughness: 0.65,
-        metalness: 0.05
-      });
-      const floorMaterial = new THREE.MeshStandardMaterial({
-        color: 0x3a3a3a,
-        roughness: 0.85,
-        metalness: 0
-      });
-      const floor = new THREE.Mesh(new THREE.PlaneGeometry(50, 50), floorMaterial);
-      floor.rotation.x = -Math.PI / 2;
-      floor.receiveShadow = false;
-      scene.add(floor);
-
       const sculptureGroup = new THREE.Group();
-      const cubes = [
-        { size: 1.15, position: [0, 0.95, 0], rotation: [0.65, 0.5, 0.55] },
-        { size: 1.35, position: [-0.08, 2.05, 0.05], rotation: [0.35, -0.45, 0.42] },
-        { size: 1.5, position: [-0.05, 3.25, -0.05], rotation: [0.55, 0.65, -0.35] }
-      ];
-
-      cubes.forEach(({ size, position, rotation }) => {
-        const cube = new THREE.Mesh(new THREE.BoxGeometry(size, size, size), sculptureMaterial);
-        cube.position.set(...position);
-        cube.rotation.set(...rotation);
-        cube.castShadow = true;
-        cube.receiveShadow = true;
-        sculptureGroup.add(cube);
+      const cubeCount = 90;
+      const cubeCloud = [];
+      const cubeMaterial = new THREE.MeshStandardMaterial({
+        color: 0x9aaeb8,
+        roughness: 0.58,
+        metalness: 0.08
       });
+      const cubeInstances = new THREE.InstancedMesh(
+        new THREE.BoxGeometry(1, 1, 1),
+        cubeMaterial,
+        cubeCount
+      );
+      const cubeTransform = new THREE.Object3D();
+      const cubeDirection = new THREE.Vector3();
+      cubeInstances.frustumCulled = false;
+      cubeInstances.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+
+      for (let index = 0; index < cubeCount; index += 1) {
+        let screenX;
+        let screenY;
+        do {
+          screenX = cloudBounds.left + Math.random() * (cloudBounds.right - cloudBounds.left);
+          screenY = cloudBounds.top + Math.random() * (cloudBounds.bottom - cloudBounds.top);
+        } while (
+          screenX > titleExclusion.left &&
+          screenX < titleExclusion.right &&
+          screenY > titleExclusion.top &&
+          screenY < titleExclusion.bottom
+        );
+        cubePlacementPointer.set(
+          screenX / window.innerWidth * 2 - 1,
+          1 - screenY / window.innerHeight * 2
+        );
+        cubePlacementRaycaster.setFromCamera(cubePlacementPointer, camera);
+        const base = cubePlacementRaycaster.ray.intersectPlane(cubePlacementPlane, new THREE.Vector3());
+        cubeDirection.set(
+          (Math.random() - 0.5) * 2,
+          (Math.random() - 0.5) * 2,
+          (Math.random() - 0.5) * 2
+        ).normalize();
+        cubeCloud.push({
+          base,
+          scatter: cubeDirection.clone().multiplyScalar(2.5 + Math.random() * 3),
+          size: 0.035 + Math.random() * 0.065,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.35 + Math.random() * 0.55,
+          rotation: new THREE.Euler(
+            Math.random() * Math.PI,
+            Math.random() * Math.PI,
+            Math.random() * Math.PI
+          ),
+          rotationSpeed: new THREE.Vector3(
+            (Math.random() - 0.5) * 0.35,
+            (Math.random() - 0.5) * 0.35,
+            (Math.random() - 0.5) * 0.35
+          )
+        });
+      }
+      sculptureGroup.add(cubeInstances);
       scene.add(sculptureGroup);
 
       scene.add(new THREE.AmbientLight(0xffffff, 0.15));
@@ -1458,12 +1529,15 @@
 
       const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const clock = new THREE.Clock();
+      let currentScatter = 0;
+      let targetScatter = 0;
       let orbitAngle = 2.45;
       let currentOrbitPhase = 0;
       let targetOrbitPhase = 0;
-      let currentOrbitHeight = 2.8;
-      let targetOrbitHeight = 2.8;
+      let currentOrbitHeight = 1.8;
+      let targetOrbitHeight = 1.8;
       let orbitRadius = getOrbitRadius();
+      const orbitVerticalRadius = 1.4;
       const orbTargetPosition = new THREE.Vector3();
       const pointer = new THREE.Vector2();
       const raycaster = new THREE.Raycaster();
@@ -1475,8 +1549,28 @@
       let activePointerId = null;
       let activePointerType = "";
 
+      function updateCubeCloud(scatterAmount, elapsedTime) {
+        cubeCloud.forEach((cube, index) => {
+          const floatOffset = Math.sin(elapsedTime * cube.speed + cube.phase) * 0.12;
+          cubeTransform.position.set(
+            cube.base.x + cube.scatter.x * scatterAmount,
+            cube.base.y + cube.scatter.y * scatterAmount + floatOffset,
+            cube.base.z + cube.scatter.z * scatterAmount
+          );
+          cubeTransform.rotation.set(
+            cube.rotation.x + elapsedTime * cube.rotationSpeed.x,
+            cube.rotation.y + elapsedTime * cube.rotationSpeed.y,
+            cube.rotation.z + elapsedTime * cube.rotationSpeed.z
+          );
+          cubeTransform.scale.setScalar(cube.size);
+          cubeTransform.updateMatrix();
+          cubeInstances.setMatrixAt(index, cubeTransform.matrix);
+        });
+        cubeInstances.instanceMatrix.needsUpdate = true;
+      }
+
       function getOrbitRadius() {
-        return Math.min(3.1, window.innerWidth / window.innerHeight * 2.7);
+        return Math.max(1.8, Math.min(3.25, window.innerWidth / window.innerHeight * 3.4));
       }
 
       function angleDifference(target, current) {
@@ -1487,8 +1581,8 @@
         const angle = orbitAngle + currentOrbitPhase;
         orbTargetPosition.set(
           Math.cos(angle) * orbitRadius,
-          currentOrbitHeight,
-          Math.sin(angle) * orbitRadius
+          currentOrbitHeight + Math.sin(angle) * orbitVerticalRadius,
+          Math.sin(angle) * 0.2
         );
       }
 
@@ -1498,7 +1592,6 @@
           nextPhase = Math.random() * Math.PI * 2;
         }
         targetOrbitPhase = nextPhase;
-        targetOrbitHeight = 2.25 + Math.random() * 0.9;
         if (snap) {
           currentOrbitPhase = targetOrbitPhase;
           currentOrbitHeight = targetOrbitHeight;
@@ -1564,12 +1657,10 @@
 
       function stopOrbDrag(event) {
         if (!isDraggingOrb || (event && typeof event.pointerId === "number" && event.pointerId !== activePointerId)) return;
-        const maxRadius = getOrbitRadius();
-        orbitRadius = Math.min(Math.max(Math.hypot(orbGroup.position.x, orbGroup.position.z), Math.min(0.8, maxRadius)), maxRadius);
-        currentOrbitPhase = angleDifference(Math.atan2(orbGroup.position.z, orbGroup.position.x), orbitAngle);
+        const normalizedX = orbGroup.position.x / orbitRadius;
+        const normalizedY = (orbGroup.position.y - currentOrbitHeight) / orbitVerticalRadius;
+        currentOrbitPhase = angleDifference(Math.atan2(normalizedY, normalizedX), orbitAngle);
         targetOrbitPhase = currentOrbitPhase;
-        currentOrbitHeight = THREE.MathUtils.clamp(orbGroup.position.y, 1.5, 4.2);
-        targetOrbitHeight = currentOrbitHeight;
         updateOrbPosition();
         isDraggingOrb = false;
         activePointerId = null;
@@ -1592,10 +1683,19 @@
 
       window.addEventListener("portfolio:sectionchange", (event) => {
         targetRotationY = event.detail.rotationSteps * Math.PI / 2;
+        targetScatter = event.detail.category ? 1 : 0;
+        targetOrbitHeight = event.detail.category ? 2.15 : 1.8;
+        const colors = sectionColors[event.detail.category || "hero"];
+        targetBackgroundColor.setHex(colors.background);
         randomizeOrbitalTarget(prefersReducedMotion);
         if (prefersReducedMotion) {
           currentRotationY = targetRotationY;
+          currentScatter = targetScatter;
           sculptureGroup.rotation.y = currentRotationY;
+          backgroundColor.copy(targetBackgroundColor);
+          scene.background.copy(backgroundColor);
+          scene.fog.color.copy(backgroundColor);
+          updateCubeCloud(currentScatter, 0);
           renderer.render(scene, camera);
         }
       });
@@ -1616,9 +1716,15 @@
       function animate() {
         if (!prefersReducedMotion) {
           const delta = Math.min(clock.getDelta(), 0.05);
+          const elapsedTime = clock.elapsedTime;
           currentRotationY += (targetRotationY - currentRotationY) * 0.08;
           sculptureGroup.rotation.y = currentRotationY;
-          if (!isDraggingOrb) orbitAngle += delta * 0.1;
+          backgroundColor.lerp(targetBackgroundColor, Math.min(1, delta * 1.1));
+          scene.background.copy(backgroundColor);
+          scene.fog.color.copy(backgroundColor);
+          currentScatter += (targetScatter - currentScatter) * Math.min(1, delta * 1.8);
+          updateCubeCloud(currentScatter, elapsedTime);
+          if (!isDraggingOrb) orbitAngle += delta * 0.22;
           currentOrbitPhase += angleDifference(targetOrbitPhase, currentOrbitPhase) * Math.min(1, delta * 1.5);
           currentOrbitHeight += (targetOrbitHeight - currentOrbitHeight) * Math.min(1, delta * 1.2);
           updateOrbPosition();
@@ -1630,6 +1736,7 @@
         renderer.render(scene, camera);
       }
 
+      updateCubeCloud(0, 0);
       animate();
     }
   </script>
