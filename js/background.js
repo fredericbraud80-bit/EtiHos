@@ -66,10 +66,16 @@ if (renderer) {
   const cubeGroup = new THREE.Group();
   const cubeCount = 90;
   const cubeCloud = [];
+  const cubePalette = [
+    new THREE.Color(0x416b78),
+    new THREE.Color(0x5f8f86),
+    new THREE.Color(0x82a9a3),
+    new THREE.Color(0xc0a06a)
+  ];
   const cubeMaterial = new THREE.MeshStandardMaterial({
-    color: 0x9aaeb8,
-    roughness: 0.58,
-    metalness: 0.08
+    color: 0xffffff,
+    roughness: 0.48,
+    metalness: 0.12
   });
   const cubeInstances = new THREE.InstancedMesh(
     new THREE.BoxGeometry(1, 1, 1),
@@ -83,6 +89,13 @@ if (renderer) {
   cubeInstances.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
 
   for (let index = 0; index < cubeCount; index += 1) {
+    const cubeColor = cubePalette[index % cubePalette.length].clone();
+    cubeColor.offsetHSL(
+      (Math.random() - 0.5) * 0.025,
+      (Math.random() - 0.5) * 0.08,
+      (Math.random() - 0.5) * 0.07
+    );
+    cubeInstances.setColorAt(index, cubeColor);
     let screenX;
     let screenY;
     let insideTitle;
