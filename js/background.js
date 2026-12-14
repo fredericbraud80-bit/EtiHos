@@ -395,6 +395,9 @@ if (renderer) {
   window.addEventListener("pointerup", stopOrbDrag);
   window.addEventListener("pointercancel", stopOrbDrag);
   window.addEventListener("blur", stopOrbDrag);
+  window.addEventListener("touchstart", (event) => {
+    if (isDraggingOrb && activePointerType === "touch") event.preventDefault();
+  }, { capture: true, passive: false });
 
   window.addEventListener("portfolio:sectionchange", (event) => {
     targetScatter = event.detail.category ? 1 : 0;

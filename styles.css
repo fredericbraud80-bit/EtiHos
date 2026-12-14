@@ -20,7 +20,8 @@ body {
   min-height: 100vh;
   min-height: 100svh;
   margin: 0;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   background: var(--bg);
   color: var(--text);
 }
@@ -1142,7 +1143,6 @@ h1 {
 @media (max-width: 700px) {
   .topbar { width: calc(100% - 36px); height: 68px; }
   .email-link { font-size: 10px; }
-  .page { touch-action: none; }
   .category-switcher { touch-action: pan-x; }
   main { width: calc(100% - 32px); margin-top: -6px; justify-content: center; padding-top: 0; }
   .hero-copy { width: 100%; text-align: center; }

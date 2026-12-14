@@ -330,6 +330,10 @@ window.addEventListener("touchend", (event) => {
   }
   if (isAnimating) return;
   const difference = touchStartY - event.changedTouches[0].clientY;
+  if (difference < -50 && window.scrollY <= 0 && touchStartY <= 100) {
+    touchStartY = 0;
+    return;
+  }
   if (Math.abs(difference) < 50) return;
   event.preventDefault();
   navigateByStep(difference > 0 ? 1 : -1);
