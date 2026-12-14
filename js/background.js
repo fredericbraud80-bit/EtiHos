@@ -13,10 +13,8 @@ try {
 if (renderer) {
   const scene = new THREE.Scene();
   const sectionColors = {
-    hero: { background: 0xffe2c5 },
-    sites: { background: 0xd7f0d0 },
-    apps: { background: 0xead8f3 },
-    contact: { background: 0xffc6bb }
+    hero: { background: 0x050505 },
+    contact: { background: 0x050505 }
   };
   const backgroundColor = new THREE.Color(sectionColors.hero.background);
   const targetBackgroundColor = backgroundColor.clone();
@@ -25,7 +23,7 @@ if (renderer) {
 
   const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 100);
   camera.position.set(0, 2.2, 8.5);
-  camera.lookAt(0, 1.8, 0);
+  camera.lookAt(0, 1.3, 0);
 
   const heroCopyBounds = document.querySelector(".hero-copy").getBoundingClientRect();
   const heroTitle = document.querySelector(".hero-copy h1");
@@ -63,14 +61,46 @@ if (renderer) {
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
+  const floor = new THREE.Mesh(
+    new THREE.PlaneGeometry(200, 150),
+    new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+      vertexShader: `
+        varying vec3 vWorldPosition;
+        void main() {
+          vec4 worldPosition = modelMatrix * vec4(position, 1.0);
+          vWorldPosition = worldPosition.xyz;
+          gl_Position = projectionMatrix * viewMatrix * worldPosition;
+        }
+      `,
+      fragmentShader: `
+        varying vec3 vWorldPosition;
+        void main() {
+          float floorDepth = smoothstep(-15.0, 11.0, vWorldPosition.z);
+          float sideFade = 1.0 - smoothstep(25.0, 100.0, abs(vWorldPosition.x));
+          float horizonGlow = exp(-pow((vWorldPosition.z + 12.0) / 4.5, 2.0));
+          vec3 floorTone = vec3(0.12, 0.12, 0.13) * horizonGlow;
+          float opacity = max(floorDepth * sideFade * 0.9, horizonGlow * sideFade * 0.55);
+          opacity = clamp(opacity + floorDepth * sideFade * 1.0, 0.0, 1.0);
+          gl_FragColor = vec4(floorTone, opacity);
+        }
+      `
+    })
+  );
+  floor.rotation.x = -Math.PI / 2;
+  floor.position.set(0, -0.05, -35);
+  scene.add(floor);
+
   const cubeGroup = new THREE.Group();
   const cubeCount = 90;
   const cubeCloud = [];
   const cubePalette = [
-    new THREE.Color(0x416b78),
-    new THREE.Color(0x5f8f86),
-    new THREE.Color(0x82a9a3),
-    new THREE.Color(0xc0a06a)
+    new THREE.Color(0xf5f2eb),
+    new THREE.Color(0xc6ceda),
+    new THREE.Color(0xe8e2d7),
+    new THREE.Color(0xc79067)
   ];
   const cubeMaterial = new THREE.MeshStandardMaterial({
     color: 0xffffff,
@@ -90,11 +120,7 @@ if (renderer) {
 
   for (let index = 0; index < cubeCount; index += 1) {
     const cubeColor = cubePalette[index % cubePalette.length].clone();
-    cubeColor.offsetHSL(
-      (Math.random() - 0.5) * 0.025,
-      (Math.random() - 0.5) * 0.08,
-      (Math.random() - 0.5) * 0.07
-    );
+    cubeColor.offsetHSL(0, 0, (Math.random() - 0.5) * 0.08);
     cubeInstances.setColorAt(index, cubeColor);
     let screenX;
     let screenY;
@@ -139,9 +165,10 @@ if (renderer) {
   cubeGroup.add(cubeInstances);
   scene.add(cubeGroup);
 
-  scene.add(new THREE.AmbientLight(0xffffff, 0.15));
+  scene.add(new THREE.AmbientLight(0xaab9d6, 0.15));
 
   const spotLight = new THREE.SpotLight(0xffffff, 85);
+  spotLight.color.set(0xffd9b8);
   spotLight.position.set(4.5, 5.5, 2.5);
   spotLight.angle = Math.PI / 4;
   spotLight.penumbra = 0.6;
@@ -152,46 +179,53 @@ if (renderer) {
   spotLight.target.position.set(0, 1.8, 0);
   scene.add(spotLight, spotLight.target);
 
-  const rimLight = new THREE.DirectionalLight(0xffffff, 0.25);
+  const rimLight = new THREE.DirectionalLight(0x7d91b5, 0.25);
   rimLight.position.set(-5, 3, -2);
   scene.add(rimLight);
 
   const orbGroup = new THREE.Group();
+  const orbColor = new THREE.Color(0xffd735);
+  const targetOrbColor = orbColor.clone();
   const orb = new THREE.Mesh(
     new THREE.SphereGeometry(0.15, 32, 32),
     new THREE.MeshStandardMaterial({
-      color: 0xffb16f,
-      emissive: 0xff873d,
-      emissiveIntensity: 0.55,
+      color: orbColor,
+      emissive: orbColor,
+      emissiveIntensity: 0.7,
       roughness: 0.28,
       metalness: 0.05
     })
   );
   orbGroup.add(orb);
+  const orbHitArea = new THREE.Mesh(
+    new THREE.SphereGeometry(0.34, 16, 16),
+    new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false })
+  );
+  orbGroup.add(orbHitArea);
 
   const orbGlowCanvas = document.createElement("canvas");
   orbGlowCanvas.width = 128;
   orbGlowCanvas.height = 128;
   const orbGlowContext = orbGlowCanvas.getContext("2d");
   const orbGlowGradient = orbGlowContext.createRadialGradient(64, 64, 0, 64, 64, 64);
-  orbGlowGradient.addColorStop(0, "rgba(255, 183, 119, .28)");
-  orbGlowGradient.addColorStop(0.24, "rgba(255, 139, 68, .08)");
-  orbGlowGradient.addColorStop(1, "rgba(255, 139, 68, 0)");
+  orbGlowGradient.addColorStop(0, "rgba(255, 218, 55, .58)");
+  orbGlowGradient.addColorStop(0.24, "rgba(255, 151, 46, .14)");
+  orbGlowGradient.addColorStop(1, "rgba(255, 151, 46, 0)");
   orbGlowContext.fillStyle = orbGlowGradient;
   orbGlowContext.fillRect(0, 0, 128, 128);
 
   const orbGlow = new THREE.Sprite(new THREE.SpriteMaterial({
     map: new THREE.CanvasTexture(orbGlowCanvas),
-    color: 0xffa264,
+    color: orbColor,
     transparent: true,
-    opacity: 0.3,
+    opacity: 0.34,
     depthWrite: false,
     blending: THREE.AdditiveBlending
   }));
-  orbGlow.scale.set(1.6, 1.6, 1);
+  orbGlow.scale.set(2.5, 2.5, 1);
   orbGroup.add(orbGlow);
 
-  const orbLight = new THREE.PointLight(0xffa05a, 4, 7, 2);
+  const orbLight = new THREE.PointLight(0xffd735, 4.5, 11, 2);
   orbGroup.add(orbLight);
   scene.add(orbGroup);
 
@@ -203,10 +237,10 @@ if (renderer) {
   let orbitAngle = 2.45;
   let currentOrbitPhase = 0;
   let targetOrbitPhase = 0;
-  let currentOrbitHeight = 1.8;
-  let targetOrbitHeight = 1.8;
+  let currentOrbitHeight = getOrbitHeight(false);
+  let targetOrbitHeight = currentOrbitHeight;
   let orbitRadius = getOrbitRadius();
-  const orbitVerticalRadius = 1.4;
+  let orbitVerticalRadius = getOrbitVerticalRadius();
   const orbTargetPosition = new THREE.Vector3();
   const pointer = new THREE.Vector2();
   const raycaster = new THREE.Raycaster();
@@ -239,7 +273,18 @@ if (renderer) {
   }
 
   function getOrbitRadius() {
-    return Math.max(1.8, Math.min(3.25, window.innerWidth / window.innerHeight * 3.4));
+    const minRadius = window.innerWidth < 700 ? 0.8 : 1.8;
+    const maxRadius = window.innerWidth < 700 ? 1.1 : 3.25;
+    return Math.max(minRadius, Math.min(maxRadius, window.innerWidth / window.innerHeight * 3.4));
+  }
+
+  function getOrbitVerticalRadius() {
+    return window.innerWidth < 700 ? 0.15 : 1.4;
+  }
+
+  function getOrbitHeight(category) {
+    if (window.innerWidth < 700) return 2.3;
+    return category ? 2.15 : 1.8;
   }
 
   function angleDifference(target, current) {
@@ -285,10 +330,14 @@ if (renderer) {
   }
 
   function startOrbDrag(event) {
-    if (event.button !== 0 || event.isPrimary === false || isDraggingOrb || isInteractiveTarget(event.target)) return;
+    if (event.button !== 0 || event.isPrimary === false || isDraggingOrb) return;
+    if (event.pointerType !== "touch" && isInteractiveTarget(event.target)) return;
 
     updatePointerRay(event);
-    if (!raycaster.intersectObject(orbGroup, true).length) return;
+    const hit = event.pointerType === "touch"
+      ? raycaster.intersectObject(orbHitArea, false).length > 0
+      : raycaster.intersectObject(orbGroup, true).length > 0;
+    if (!hit) return;
 
     camera.getWorldDirection(dragPlaneNormal);
     dragPlane.setFromNormalAndCoplanarPoint(dragPlaneNormal, orbGroup.position);
@@ -350,15 +399,20 @@ if (renderer) {
   window.addEventListener("portfolio:sectionchange", (event) => {
     targetScatter = event.detail.category ? 1 : 0;
     currentBurst = prefersReducedMotion ? 0 : 1;
-    targetOrbitHeight = event.detail.category ? 2.15 : 1.8;
-    const colors = sectionColors[event.detail.category || "hero"];
+    targetOrbitHeight = getOrbitHeight(event.detail.category);
+    const colors = sectionColors[event.detail.category] || sectionColors.hero;
     targetBackgroundColor.setHex(colors.background);
+    targetOrbColor.setHex(event.detail.orbColor || 0xffd735);
     randomizeOrbitalTarget(prefersReducedMotion);
     if (prefersReducedMotion) {
       currentScatter = targetScatter;
       backgroundColor.copy(targetBackgroundColor);
       scene.background.copy(backgroundColor);
       scene.fog.color.copy(backgroundColor);
+      orb.material.color.copy(targetOrbColor);
+      orb.material.emissive.copy(targetOrbColor);
+      orbGlow.material.color.copy(targetOrbColor);
+      orbLight.color.copy(targetOrbColor);
       updateCubeCloud(currentScatter, 0, currentBurst);
       renderer.render(scene, camera);
     }
@@ -367,7 +421,10 @@ if (renderer) {
   function resizeScene() {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
-    orbitRadius = Math.min(orbitRadius, getOrbitRadius());
+    orbitVerticalRadius = getOrbitVerticalRadius();
+    orbitRadius = getOrbitRadius();
+    targetOrbitHeight = getOrbitHeight(targetScatter);
+    if (prefersReducedMotion) currentOrbitHeight = targetOrbitHeight;
     updateOrbPosition();
     if (prefersReducedMotion) orbGroup.position.copy(orbTargetPosition);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -384,6 +441,11 @@ if (renderer) {
       backgroundColor.lerp(targetBackgroundColor, Math.min(1, delta * 1.1));
       scene.background.copy(backgroundColor);
       scene.fog.color.copy(backgroundColor);
+      orbColor.lerp(targetOrbColor, Math.min(1, delta * 1.6));
+      orb.material.color.copy(orbColor);
+      orb.material.emissive.copy(orbColor);
+      orbGlow.material.color.copy(orbColor);
+      orbLight.color.copy(orbColor);
       currentScatter += (targetScatter - currentScatter) * Math.min(1, delta * 1.8);
       currentBurst *= Math.exp(-delta * 2.5);
       updateCubeCloud(currentScatter, elapsedTime, currentBurst);
